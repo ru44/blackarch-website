@@ -1,7 +1,8 @@
 # Security Policy
 
 This repository contains the source of a **static website**. It has no server-side code, accounts
-or database. The published site is rebuilt from the `main` branch and deployed to GitHub Pages.
+or database. The published site is built from the `main` branch and copied to blackarch.org by
+`auto.sh` in [BlackArch/blackarch-site](https://github.com/BlackArch/blackarch-site).
 
 ## Supported versions
 

@@ -2,7 +2,8 @@ name: refresh-data
 
 # Every week, refreshes the data kept in the repository (tools list, mirrors,
 # wiki pages, stars, links) and opens a pull request with the result. The live
-# site does not wait for this: main-ci syncs the tools list on every deploy.
+# site does not wait for this: auto.sh in BlackArch/blackarch-site syncs the
+# tools list on every deploy.
 on:
   schedule:
     - cron: "0 3 * * 1" # Mondays, 03:00 UTC

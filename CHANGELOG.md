@@ -7,8 +7,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Daily and manual deploys: `main-ci` runs every day and on demand, and syncs the tools list from
-  the BlackArch package database before each deploy.
+- The site is deployed to blackarch.org by `auto.sh` in BlackArch/blackarch-site, which syncs the
+  tools list from the BlackArch package database before each deploy. `main-ci` only checks and
+  builds; it no longer deploys to GitHub Pages.
 - `pnpm sync:tools` rebuilds the whole tools list from the package database, replacing the separate
   version, build-date and group scripts.
 - `SITE_URL` sets the address the site is built for, so it can be built for another domain.
