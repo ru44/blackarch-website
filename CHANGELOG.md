@@ -89,6 +89,9 @@ All notable changes to this project are documented here. The format follows
 
 - `strap.sh` checksum on the downloads page now matches the file published on blackarch.org.
 - Removed an unrelated OPNsense mirror that appears in the official list.
+- Guide page: the PDF links use the file names blackarch.org serves (`blackarch-guide-<lang>.pdf`).
+  12 of the 13 links returned 404. The Portuguese card is gone: there is no Portuguese guide, only
+  the Brazilian Portuguese one.
 
 ### Removed
 

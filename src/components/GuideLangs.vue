@@ -2,21 +2,21 @@
 import { withBase } from "vitepress";
 
 const base = "https://blackarch.org/";
-// code, English name, native name, PDF file
+// code, English name, native name, PDF file (the names blackarch.org serves,
+// built from https://github.com/BlackArch/blackarch-guide/tree/master/latex)
 const guides = [
-  ["EN", "English", "English", "guide.pdf"],
-  ["ES", "Spanish", "Español", "guide-es.pdf"],
-  ["FR", "French", "Français", "guide-fr.pdf"],
-  ["DE", "German", "Deutsch", "guide-de.pdf"],
-  ["PT", "Portuguese", "Português", "guide-pt.pdf"],
-  ["BR", "Brazilian", "Português (Brasil)", "guide-br.pdf"],
-  ["RU", "Russian", "Русский", "guide-ru.pdf"],
-  ["TR", "Turkish", "Türkçe", "guide-tr.pdf"],
-  ["ZH", "Chinese", "中文", "guide-cn.pdf"],
-  ["EL", "Greek", "Ελληνικά", "guide-gr.pdf"],
-  ["ID", "Indonesian", "Bahasa Indonesia", "guide-id.pdf"],
-  ["IT", "Italian", "Italiano", "guide-it.pdf"],
-  ["RO", "Romanian", "Română", "guide-ro.pdf"],
+  ["EN", "English", "English", "blackarch-guide-en.pdf"],
+  ["ES", "Spanish", "Español", "blackarch-guide-es.pdf"],
+  ["FR", "French", "Français", "blackarch-guide-fr.pdf"],
+  ["DE", "German", "Deutsch", "blackarch-guide-de.pdf"],
+  ["BR", "Brazilian", "Português (Brasil)", "blackarch-guide-pt-br.pdf"],
+  ["RU", "Russian", "Русский", "blackarch-guide-ru.pdf"],
+  ["TR", "Turkish", "Türkçe", "blackarch-guide-tr.pdf"],
+  ["ZH", "Chinese", "中文", "blackarch-guide-zh.pdf"],
+  ["EL", "Greek", "Ελληνικά", "blackarch-guide-el.pdf"],
+  ["ID", "Indonesian", "Bahasa Indonesia", "blackarch-guide-id.pdf"],
+  ["IT", "Italian", "Italiano", "blackarch-guide-it.pdf"],
+  ["RO", "Romanian", "Română", "blackarch-guide-ro.pdf"],
 ];
 </script>
 

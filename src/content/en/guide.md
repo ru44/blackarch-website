@@ -1,5 +1,5 @@
 ---
-description: The BlackArch Linux guide as PDF in 13 languages, plus a step-by-step installation tutorial.
+description: The BlackArch Linux guide as PDF in 12 languages, plus a step-by-step installation tutorial.
 outline: false
 pageClass: wide
 ---
