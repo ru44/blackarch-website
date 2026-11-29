@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
   version, build-date and group scripts.
 - `SITE_URL` sets the address the site is built for, so it can be built for another domain.
 - FAQ structured data (`FAQPage`) for the English and Italian FAQ.
+- A `robots.txt`, written at build time: it points crawlers at the sitemap and keeps them out of
+  the package repository, keyring and developer keys that share the blackarch.org web root.
 
 - New terminal-style theme (dark by default): wide pages that use the full screen, a collapsible
   sidebar, and design tokens in `theme/styles/`.
@@ -59,7 +61,7 @@ All notable changes to this project are documented here. The format follows
 
 - Downloads page lists only the Slim and NetInstall ISOs as cards with version, size, copyable
   SHA1 and torrent links. Full ISO and OVA are no longer listed.
-- Mirror list rebuilt from the official list on blackarch.org: 128 mirrors in 27 countries, with
+- Mirror list rebuilt from the official pacman mirror list: 136 mirrors in 28 countries, with
   protocol labels and copy buttons.
 - Header social links: the Twitter icon is now the X logo; YouTube and RSS moved to the
   Community & News page.
@@ -89,6 +91,12 @@ All notable changes to this project are documented here. The format follows
 
 - `strap.sh` checksum on the downloads page now matches the file published on blackarch.org.
 - Removed an unrelated OPNsense mirror that appears in the official list.
+- Guide page: the PDF links use the file names blackarch.org serves (`blackarch-guide-<lang>.pdf`).
+  12 of the 13 links returned 404. The Portuguese card is gone: there is no Portuguese guide, only
+  the Brazilian Portuguese one.
+- `pnpm sync:mirrors` reads the pacman mirror list (`blackarch.org/blackarch-mirrorlist`) instead of
+  the old downloads page, which this site replaces. The old page also filed the Vietnamese mirrors
+  under the United States.
 
 ### Removed
 

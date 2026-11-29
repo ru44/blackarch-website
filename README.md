@@ -40,11 +40,11 @@ pnpm dev        # dev server with hot reload
 | `pnpm lint`         | Lint with [oxlint](https://oxc.rs/docs/guide/usage/linter.html)                   |
 | `pnpm gen:locales`  | Regenerate the per-language page stubs (see [Translating](#translating))          |
 | `pnpm sync:tools`   | Rebuild the tools list from the BlackArch package database                        |
-| `pnpm sync:mirrors` | Refresh the mirror list from blackarch.org                                        |
+| `pnpm sync:mirrors` | Refresh the mirror list from the official pacman mirror list                      |
 | `pnpm sync:wiki`    | Refresh the list of tools that have a page on the BlackArch wiki                  |
 | `pnpm sync:stars`   | Refresh the GitHub stars used for the "Most popular" ordering                     |
 | `pnpm sync:links`   | Update tool links, follow moved sites and list dead links (takes a few minutes)   |
-| `pnpm seo:indexnow` | Submit the sitemap pages to Bing/DuckDuckGo through IndexNow (run after a deploy) |
+| `pnpm seo:indexnow` | Submit the sitemap pages to Bing/DuckDuckGo through IndexNow (run after a deploy, with the same `SITE_URL`) |
 
 ## Deploying and updating the tools list
 
@@ -59,16 +59,42 @@ To update the site right now, use **Actions > main-ci > Run workflow** on GitHub
 gh workflow run main.yml
 ```
 
-To do the same on your own machine or server (the equivalent of the old `auto.sh`):
+To do the same on your own machine or server:
 
 ```bash
 pnpm install
-pnpm sync:tools                               # refresh the tools list
-SITE_URL=https://blackarch.org/ pnpm build    # the site is written to src/.vitepress/dist
+pnpm sync:tools                                   # refresh the tools list
+SITE_URL=https://www.blackarch.org/ pnpm build    # the site is written to src/.vitepress/dist
 ```
 
 `SITE_URL` is the address the site will be served from. It defaults to the GitHub Pages address
-and also sets the base path, the sitemap and the canonical links.
+and also sets the base path, the sitemap, `robots.txt` and the canonical links.
+
+### Deploying to blackarch.org
+
+blackarch.org is not on GitHub Pages: nginx serves it from `/var/www/blackarch`, the same folder
+that holds the package repository (`blackarch/`), `keyring/`, `gpgkeys/`, `strap.sh`,
+`blackarch-mirrorlist`, the guide PDFs and the screenshots. The `auto.sh` script of
+[BlackArch/blackarch-site](https://github.com/BlackArch/blackarch-site) builds this site with the
+commands above and copies it into that folder:
+
+```bash
+rsync --chmod "a+rX,ug+w" -avzzl src/.vitepress/dist/ blackarch.org:/var/www/blackarch/
+```
+
+Never add `--delete` to that command: it would delete the package repository. The pages are
+served from `www.blackarch.org`, so build with `SITE_URL=https://www.blackarch.org/`.
+
+The links have no `.html` (`/tools`), so nginx has to look for `tools.html`:
+
+```nginx
+location / {
+    try_files $uri $uri.html $uri/ =404;
+}
+error_page 404 /404.html;
+```
+
+After a deploy, tell search engines about it with `SITE_URL=https://www.blackarch.org/ pnpm seo:indexnow`.
 
 ## Project layout
 
@@ -142,7 +168,7 @@ by the generator. `src/content/it/` is a complete example.
 
 | Data                | File                                                                        | How to update                                                                                                                                                                                                                                        |
 | ------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mirrors             | `src/data/mirrors.json`                                                     | `pnpm sync:mirrors` (copies the official list on blackarch.org)                                                                                                                                                                                      |
+| Mirrors             | `src/data/mirrors.json`                                                     | `pnpm sync:mirrors` (reads the pacman mirror list, `blackarch.org/blackarch-mirrorlist`, and keeps the rsync addresses of mirrors still listed)                                                                                                      |
 | ISO images          | `src/data/images.json`                                                      | Edit by hand when a new image is released: release date, size, file name and checksums. Take SHA1 from <https://blackarch.org/downloads.html>, check the downloaded file against it, then compute the others (`sha256sum`, `openssl dgst -sha3-256`) |
 | `strap.sh` checksum | `src/content/en/downloads.md`, `src/content/it/downloads.md`                | Update the `sha256sum -c` line. Check the script against the SHA1 on the official downloads page first, then run `sha256sum strap.sh`                                                                                                                |
 | Tool popularity     | `src/data/tool-stars.json`                                                  | `pnpm sync:stars` (GitHub stars; needs `GITHUB_TOKEN` or the `gh` CLI)                                                                                                                                                                               |

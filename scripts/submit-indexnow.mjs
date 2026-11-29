@@ -1,7 +1,11 @@
 // Tells Bing (and the search engines that use its index, such as DuckDuckGo)
 // which pages exist, through the IndexNow protocol: https://www.indexnow.org
-// Run it after a deploy: node scripts/submit-indexnow.mjs
-const SITE = "https://ru44.github.io/blackarch-website/";
+// Run it after a deploy, with the SITE_URL the site was built for:
+//   SITE_URL=https://www.blackarch.org/ node scripts/submit-indexnow.mjs
+const SITE = (process.env.SITE_URL ?? "https://ru44.github.io/blackarch-website/").replace(
+  /\/?$/,
+  "/",
+);
 // Not a secret: the key only proves that the site owner sent the list. The
 // same value is published at KEY_LOCATION (src/content/public/<key>.txt).
 const KEY = "28212a172578d79ed97f44fc1ebbc9cf";

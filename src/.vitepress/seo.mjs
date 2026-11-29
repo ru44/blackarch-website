@@ -149,5 +149,18 @@ export function createSeo({ siteUrl, title, description, locales }) {
       }),
   };
 
-  return { transformPageData, sitemap };
+  // blackarch.org serves the package repository, the keyring and the
+  // developers' keys from the same web root as the site: keep crawlers out of
+  // those and point them at the sitemap.
+  const robots = [
+    "User-agent: *",
+    "Disallow: /blackarch/",
+    "Disallow: /keyring/",
+    "Disallow: /gpgkeys/",
+    "",
+    `Sitemap: ${siteUrl}sitemap.xml`,
+    "",
+  ].join("\n");
+
+  return { transformPageData, sitemap, robots };
 }
