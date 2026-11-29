@@ -44,7 +44,7 @@ pnpm dev        # dev server with hot reload
 | `pnpm sync:wiki`    | Refresh the list of tools that have a page on the BlackArch wiki                  |
 | `pnpm sync:stars`   | Refresh the GitHub stars used for the "Most popular" ordering                     |
 | `pnpm sync:links`   | Update tool links, follow moved sites and list dead links (takes a few minutes)   |
-| `pnpm seo:indexnow` | Submit the sitemap pages to Bing/DuckDuckGo through IndexNow (run after a deploy) |
+| `pnpm seo:indexnow` | Submit the sitemap pages to Bing/DuckDuckGo through IndexNow (run after a deploy, with the same `SITE_URL`) |
 
 ## Deploying and updating the tools list
 
