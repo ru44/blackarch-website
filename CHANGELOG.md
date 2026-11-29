@@ -59,7 +59,7 @@ All notable changes to this project are documented here. The format follows
 
 - Downloads page lists only the Slim and NetInstall ISOs as cards with version, size, copyable
   SHA1 and torrent links. Full ISO and OVA are no longer listed.
-- Mirror list rebuilt from the official list on blackarch.org: 128 mirrors in 27 countries, with
+- Mirror list rebuilt from the official pacman mirror list: 136 mirrors in 28 countries, with
   protocol labels and copy buttons.
 - Header social links: the Twitter icon is now the X logo; YouTube and RSS moved to the
   Community & News page.
