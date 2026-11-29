@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { defineConfig } from "vitepress";
 import { matrixIcon } from "./icons.mjs";
 import { createSeo } from "./seo.mjs";
@@ -103,9 +104,10 @@ export default defineConfig({
   lastUpdated: true,
   markdown: { image: { lazyLoading: true } },
 
-  // Sitemap, canonical addresses, hreflang and link previews: see seo.mjs.
+  // Sitemap, robots.txt, canonical addresses, hreflang and link previews: see seo.mjs.
   sitemap: seo.sitemap,
   transformPageData: seo.transformPageData,
+  buildEnd: ({ outDir }) => writeFileSync(join(outDir, "robots.txt"), seo.robots),
 
   vite: {
     // `@/components/...` resolves from any page, including per-language ones.

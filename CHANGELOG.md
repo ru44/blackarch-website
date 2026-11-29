@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
   version, build-date and group scripts.
 - `SITE_URL` sets the address the site is built for, so it can be built for another domain.
 - FAQ structured data (`FAQPage`) for the English and Italian FAQ.
+- A `robots.txt`, written at build time: it points crawlers at the sitemap and keeps them out of
+  the package repository, keyring and developer keys that share the blackarch.org web root.
 
 - New terminal-style theme (dark by default): wide pages that use the full screen, a collapsible
   sidebar, and design tokens in `theme/styles/`.
