@@ -5,16 +5,16 @@ A redesign of the [BlackArch Linux](https://blackarch.org) website, built with
 backend, and every page is generated at build time.
 
 <p align="center">
-  <a href="https://ru44.github.io/blackarch-website/">
+  <a href="https://www.blackarch.org/">
     <img src="docs/screenshots/home.jpg" alt="Home page with the animated BlackArch logo and the install command" width="100%" />
   </a>
 </p>
 
 |                                                               Tools                                                               |                                                     Architecture                                                     |                                                       Downloads                                                        |
 | :-------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------: |
-| [![Tools page: search, sorting and category filters](docs/screenshots/tools.jpg)](https://ru44.github.io/blackarch-website/tools) | [![Architecture explorer](docs/screenshots/architecture.jpg)](https://ru44.github.io/blackarch-website/architecture) | [![Download cards with checksums](docs/screenshots/downloads.jpg)](https://ru44.github.io/blackarch-website/downloads) |
+| [![Tools page: search, sorting and category filters](docs/screenshots/tools.jpg)](https://www.blackarch.org/tools) | [![Architecture explorer](docs/screenshots/architecture.jpg)](https://www.blackarch.org/architecture) | [![Download cards with checksums](docs/screenshots/downloads.jpg)](https://www.blackarch.org/downloads) |
 
-- Live site: <https://ru44.github.io/blackarch-website/>
+- Live site: <https://www.blackarch.org/>
 - Languages: English plus Arabic, Armenian, Brazilian Portuguese, Chinese, French, German, Greek,
   Indonesian, Italian, Portuguese, Romanian, Russian, Spanish and Turkish
 - Report a security problem: see [SECURITY.md](SECURITY.md)
@@ -48,18 +48,13 @@ pnpm dev        # dev server with hot reload
 
 ## Deploying and updating the tools list
 
-`.github/workflows/main.yml` checks and builds every push and pull request. It deploys to GitHub
-Pages on every push to `main`, **once a day**, and whenever it is started by hand. Before each
-deploy it syncs the tools list from the BlackArch package database, so new, updated and removed
-packages show up on the site without a commit.
+`.github/workflows/main.yml` checks and builds every push and pull request. It does not deploy:
+blackarch.org is updated by `./auto.sh` in
+[BlackArch/blackarch-site](https://github.com/BlackArch/blackarch-site), which builds the `main`
+branch of this repository. Before each deploy it syncs the tools list from the BlackArch package
+database, so new, updated and removed packages show up on the site without a commit.
 
-To update the site right now, use **Actions > main-ci > Run workflow** on GitHub, or:
-
-```bash
-gh workflow run main.yml
-```
-
-To do the same on your own machine or server:
+To build the site by hand:
 
 ```bash
 pnpm install
@@ -67,15 +62,14 @@ pnpm sync:tools                                   # refresh the tools list
 SITE_URL=https://www.blackarch.org/ pnpm build    # the site is written to src/.vitepress/dist
 ```
 
-`SITE_URL` is the address the site will be served from. It defaults to the GitHub Pages address
+`SITE_URL` is the address the site will be served from. It defaults to `https://www.blackarch.org/`
 and also sets the base path, the sitemap, `robots.txt` and the canonical links.
 
 ### Deploying to blackarch.org
 
-blackarch.org is not on GitHub Pages: nginx serves it from `/var/www/blackarch`, the same folder
-that holds the package repository (`blackarch/`), `keyring/`, `gpgkeys/`, `strap.sh`,
-`blackarch-mirrorlist`, the guide PDFs and the screenshots. The `auto.sh` script of
-[BlackArch/blackarch-site](https://github.com/BlackArch/blackarch-site) builds this site with the
+nginx serves blackarch.org from `/var/www/blackarch`, the same folder that holds the package
+repository (`blackarch/`), `keyring/`, `gpgkeys/`, `strap.sh`, `blackarch-mirrorlist`, the guide
+PDFs and the screenshots. `./auto.sh` in BlackArch/blackarch-site builds this site with the
 commands above and copies it into that folder:
 
 ```bash
@@ -94,7 +88,9 @@ location / {
 error_page 404 /404.html;
 ```
 
-After a deploy, tell search engines about it with `SITE_URL=https://www.blackarch.org/ pnpm seo:indexnow`.
+`./auto.sh launch` is for the first deploy: it checks the server, saves the old pages, deploys,
+checks the result and notifies search engines. `./auto.sh check` checks the live site at any time,
+and `./auto.sh rollback` puts the old pages back.
 
 ## Project layout
 
@@ -184,7 +180,9 @@ After changing data, run `pnpm build` and check the affected page.
 
 The `refresh-data` workflow runs all of the `sync:*` scripts every Monday and pushes the result to
 a branch for a pull request, after checking that the site still builds. This keeps the data in the
-repository fresh, including the slower link and star checks.
+repository fresh, including the slower link and star checks. It needs **Allow GitHub Actions to
+create and approve pull requests** in the organization and repository settings
+(Settings > Actions > General).
 
 ## Contributing
 

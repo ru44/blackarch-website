@@ -1,7 +1,8 @@
 # Security Policy
 
 This repository contains the source of a **static website**. It has no server-side code, accounts
-or database. The published site is rebuilt from the `main` branch and deployed to GitHub Pages.
+or database. The published site is built from the `main` branch and copied to blackarch.org by
+`auto.sh` in [BlackArch/blackarch-site](https://github.com/BlackArch/blackarch-site).
 
 ## Supported versions
 
@@ -26,7 +27,7 @@ handled by the BlackArch project: <https://github.com/BlackArch/blackarch>.
 Please **do not open a public issue** for a vulnerability.
 
 Use GitHub's private reporting:
-[Report a vulnerability](https://github.com/ru44/blackarch-website/security/advisories/new)
+[Report a vulnerability](https://github.com/BlackArch/blackarch-website/security/advisories/new)
 (Security tab, "Report a vulnerability").
 
 Include, as far as you can:

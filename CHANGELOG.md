@@ -7,11 +7,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Daily and manual deploys: `main-ci` runs every day and on demand, and syncs the tools list from
-  the BlackArch package database before each deploy.
+- The site is deployed to blackarch.org by `auto.sh` in BlackArch/blackarch-site, which syncs the
+  tools list from the BlackArch package database before each deploy. `main-ci` only checks and
+  builds; it no longer deploys to GitHub Pages.
 - `pnpm sync:tools` rebuilds the whole tools list from the package database, replacing the separate
   version, build-date and group scripts.
-- `SITE_URL` sets the address the site is built for, so it can be built for another domain.
+- `SITE_URL` sets the address the site is built for, so it can be built for another domain. It
+  defaults to `https://www.blackarch.org/`.
 - FAQ structured data (`FAQPage`) for the English and Italian FAQ.
 - A `robots.txt`, written at build time: it points crawlers at the sitemap and keeps them out of
   the package repository, keyring and developer keys that share the blackarch.org web root.
@@ -57,6 +59,8 @@ All notable changes to this project are documented here. The format follows
 - The site colour is now blue instead of red, to match the BlackArch logo and desktop themes. All
   components take it from the `--ba-accent` tokens.
 - The favicon is now the blue one used by blackarch.org.
+- The repository moved to the BlackArch organization: "Edit this page", "Help translate" and the
+  security report link point to BlackArch/blackarch-website.
 - The tools list follows the package database: 94 tools added, 75 removed.
 
 - Downloads page lists only the Slim and NetInstall ISOs as cards with version, size, copyable

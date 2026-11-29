@@ -1,8 +1,7 @@
 name: main-ci
 
-# Builds and checks every push and pull request. Pushes to main, the daily
-# schedule and manual runs ("Run workflow" in the Actions tab) also refresh the
-# tools list from the BlackArch package database and deploy the site.
+# Builds and checks every push and pull request. The site is deployed to
+# blackarch.org by auto.sh in BlackArch/blackarch-site, not from here.
 on:
   push:
     branches:
@@ -10,15 +9,12 @@ on:
   pull_request:
     branches:
       - main
-  schedule:
-    - cron: "0 2 * * *" # every day, 02:00 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# A newer run for the same pull request replaces the running one. Runs on main
-# are never cancelled, so a deploy always finishes.
+# A newer run for the same pull request replaces the running one.
 concurrency:
   group: main-ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -65,21 +61,8 @@ jobs:
             exit 1
           }
 
-      # Like the old auto.sh: sync the tools list, then generate the site. If the
-      # package database cannot be reached, the committed list is used instead.
-      - name: Sync the tools list from the BlackArch package database
-        if: github.event_name != 'pull_request'
-        run: pnpm sync:tools || echo "::warning::Could not sync the tools list; deploying the committed one."
-
       - name: Build
         run: pnpm build
-
-      # The site that gets deployed is the one this job just checked and built.
-      - name: Upload the site for deployment
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: src/.vitepress/dist
 
   commits:
     name: commit messages
@@ -106,22 +89,3 @@ jobs:
           --from ${{ github.event.pull_request.base.sha }}
           --to ${{ github.event.pull_request.head.sha }}
           --verbose
-
-  # Pull requests never deploy. This job checks out and runs no code: it
-  # publishes the artifact from the build job, and is the only job with
-  # permission to write to GitHub Pages.
-  deploy:
-    name: deploy to GitHub Pages
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
