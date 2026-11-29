@@ -92,6 +92,9 @@ All notable changes to this project are documented here. The format follows
 - Guide page: the PDF links use the file names blackarch.org serves (`blackarch-guide-<lang>.pdf`).
   12 of the 13 links returned 404. The Portuguese card is gone: there is no Portuguese guide, only
   the Brazilian Portuguese one.
+- `pnpm sync:mirrors` reads the pacman mirror list (`blackarch.org/blackarch-mirrorlist`) instead of
+  the old downloads page, which this site replaces. The old page also filed the Vietnamese mirrors
+  under the United States.
 
 ### Removed
 

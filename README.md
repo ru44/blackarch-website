@@ -40,7 +40,7 @@ pnpm dev        # dev server with hot reload
 | `pnpm lint`         | Lint with [oxlint](https://oxc.rs/docs/guide/usage/linter.html)                   |
 | `pnpm gen:locales`  | Regenerate the per-language page stubs (see [Translating](#translating))          |
 | `pnpm sync:tools`   | Rebuild the tools list from the BlackArch package database                        |
-| `pnpm sync:mirrors` | Refresh the mirror list from blackarch.org                                        |
+| `pnpm sync:mirrors` | Refresh the mirror list from the official pacman mirror list                      |
 | `pnpm sync:wiki`    | Refresh the list of tools that have a page on the BlackArch wiki                  |
 | `pnpm sync:stars`   | Refresh the GitHub stars used for the "Most popular" ordering                     |
 | `pnpm sync:links`   | Update tool links, follow moved sites and list dead links (takes a few minutes)   |
@@ -142,7 +142,7 @@ by the generator. `src/content/it/` is a complete example.
 
 | Data                | File                                                                        | How to update                                                                                                                                                                                                                                        |
 | ------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mirrors             | `src/data/mirrors.json`                                                     | `pnpm sync:mirrors` (copies the official list on blackarch.org)                                                                                                                                                                                      |
+| Mirrors             | `src/data/mirrors.json`                                                     | `pnpm sync:mirrors` (reads the pacman mirror list, `blackarch.org/blackarch-mirrorlist`, and keeps the rsync addresses of mirrors still listed)                                                                                                      |
 | ISO images          | `src/data/images.json`                                                      | Edit by hand when a new image is released: release date, size, file name and checksums. Take SHA1 from <https://blackarch.org/downloads.html>, check the downloaded file against it, then compute the others (`sha256sum`, `openssl dgst -sha3-256`) |
 | `strap.sh` checksum | `src/content/en/downloads.md`, `src/content/it/downloads.md`                | Update the `sha256sum -c` line. Check the script against the SHA1 on the official downloads page first, then run `sha256sum strap.sh`                                                                                                                |
 | Tool popularity     | `src/data/tool-stars.json`                                                  | `pnpm sync:stars` (GitHub stars; needs `GITHUB_TOKEN` or the `gh` CLI)                                                                                                                                                                               |
