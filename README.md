@@ -67,7 +67,7 @@ pnpm sync:tools                                   # refresh the tools list
 SITE_URL=https://www.blackarch.org/ pnpm build    # the site is written to src/.vitepress/dist
 ```
 
-`SITE_URL` is the address the site will be served from. It defaults to the GitHub Pages address
+`SITE_URL` is the address the site will be served from. It defaults to `https://www.blackarch.org/`
 and also sets the base path, the sitemap, `robots.txt` and the canonical links.
 
 ### Deploying to blackarch.org
