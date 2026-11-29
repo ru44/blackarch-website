@@ -59,6 +59,8 @@ All notable changes to this project are documented here. The format follows
 - The site colour is now blue instead of red, to match the BlackArch logo and desktop themes. All
   components take it from the `--ba-accent` tokens.
 - The favicon is now the blue one used by blackarch.org.
+- The repository moved to the BlackArch organization: "Edit this page", "Help translate" and the
+  security report link point to BlackArch/blackarch-website.
 - The tools list follows the package database: 94 tools added, 75 removed.
 
 - Downloads page lists only the Slim and NetInstall ISOs as cards with version, size, copyable

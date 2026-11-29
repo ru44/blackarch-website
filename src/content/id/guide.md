@@ -7,7 +7,7 @@ outline: false
 <div class="ba-banner">
 
 ::: info
-Halaman ini belum diterjemahkan, versi bahasa Inggris ditampilkan. [Bantu menerjemahkan](https://github.com/ru44/blackarch-website).
+Halaman ini belum diterjemahkan, versi bahasa Inggris ditampilkan. [Bantu menerjemahkan](https://github.com/BlackArch/blackarch-website).
 :::
 
 </div>

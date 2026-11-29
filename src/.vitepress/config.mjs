@@ -4,7 +4,7 @@ import { defineConfig } from "vitepress";
 import { matrixIcon } from "./icons.mjs";
 import { createSeo } from "./seo.mjs";
 
-const REPO_URL = "https://github.com/ru44/blackarch-website";
+const REPO_URL = "https://github.com/BlackArch/blackarch-website";
 // Where the site is published. Set SITE_URL to build for another address, for
 // example SITE_URL=http://localhost:4173/ pnpm build
 const SITE_URL = (process.env.SITE_URL ?? "https://www.blackarch.org/").replace(/\/?$/, "/");

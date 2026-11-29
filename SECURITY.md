@@ -27,7 +27,7 @@ handled by the BlackArch project: <https://github.com/BlackArch/blackarch>.
 Please **do not open a public issue** for a vulnerability.
 
 Use GitHub's private reporting:
-[Report a vulnerability](https://github.com/ru44/blackarch-website/security/advisories/new)
+[Report a vulnerability](https://github.com/BlackArch/blackarch-website/security/advisories/new)
 (Security tab, "Report a vulnerability").
 
 Include, as far as you can:
